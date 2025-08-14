@@ -1,20 +1,19 @@
 // lib/firebaseConfig.ts
-import { initializeApp } from 'firebase/app'
+import { initializeApp, getApps } from 'firebase/app'
 import { getFirestore } from 'firebase/firestore'
 import { getStorage } from 'firebase/storage'
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCdXDhWDD3ovunXohBWig2T22zygDTYPKw",
-  authDomain: "porsi-metri.firebaseapp.com",
-  projectId: "porsi-metri",
-  storageBucket: "porsi-metri.appspot.com", // ✅ ini harus .app**spot**.com
-  messagingSenderId: "307921256898",
-  appId: "1:307921256898:web:b3ea4428a0c85e0e01965b"
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID
 }
 
-// Inisialisasi Firebase App
-const app = initializeApp(firebaseConfig)
+// Hindari re-initialize di Expo/React Native
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig)
 
-// Ekspor Firestore & Storage
 export const db = getFirestore(app)
 export const storage = getStorage(app)
